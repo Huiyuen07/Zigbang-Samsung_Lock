@@ -20,6 +20,7 @@
 | `sensor.*_last_event` | 最近一筆事件，attributes 帶 `who`／`method`／`time_utc` |
 | `sensor.*_last_opened` | 最近一次**開鎖**的時間（timestamp），不會被自動上鎖蓋掉；attributes 帶 `who`／`method`／`message` |
 | `button.*_unlock` | 遠端開鎖（按一下開門，約 9 秒後自動上鎖） |
+| `lock.*_lock` | 上鎖／開鎖控制（適合不會自動上鎖的型號；遠端上鎖已在 SHP-A30 實測，其他型號未測試） |
 
 > 🔐 請自行評估自動化程式與開鎖控制結合的風險。
 
@@ -106,6 +107,7 @@ This doorlock is very popular in Hong Kong, and many people got into smart homes
 | `sensor.*_last_event` | Latest entry, with `who` / `method` / `time_utc` attributes |
 | `sensor.*_last_opened` | Time of the most recent **unlock** (timestamp), not overwritten by auto-lock; `who` / `method` / `message` attributes |
 | `button.*_unlock` | Remote unlock (auto-relocks after about 9 s) |
+| `lock.*_lock` | Lock / unlock control for models that do not auto-relock. Remote lock is confirmed on the SHP-A30 and untested on other models |
 
 > 🔐 Assess for yourself the risk of combining automations with unlock control.
 

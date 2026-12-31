@@ -110,6 +110,19 @@ def test_open_request_shape():
     assert call["headers"]["authcode"] == "ac"
 
 
+def test_lock_differs_from_open_only_in_flag():
+    sess = _FakeSession(_FakeResp())
+    client = _client(sess)
+    _run(client.async_open())
+    _run(client.async_lock())
+    opened, locked = sess.calls
+    assert (opened["method"], opened["url"]) == (locked["method"], locked["url"])
+    a, b = dict(opened["json"]), dict(locked["json"])
+    assert a.pop("open") is True and b.pop("open") is False
+    a.pop("createDate"), b.pop("createDate")
+    assert a == b
+
+
 def test_status_request_shape_and_parse():
     resp = _FakeResp(payload=STATUS_OK)
     sess = _FakeSession(resp)
