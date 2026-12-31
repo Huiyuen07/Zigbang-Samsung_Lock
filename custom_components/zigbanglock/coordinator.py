@@ -171,9 +171,16 @@ class ZigbangCoordinator(DataUpdateCoordinator[ZigbangData]):
     def _ha_device(self) -> str | None:
         """HA device registry id；事件帶上它，Logbook 才會顯示在門鎖裝置頁。"""
         if self._ha_device_id is None:
-            device = dr.async_get(self.hass).async_get_device(
-                identifiers={(DOMAIN, self.device_id)}
-            )
+            registry = dr.async_get(self.hass)
+            identifier = (DOMAIN, self.device_id)
+            # async_get_device is deprecated and stops working in HA 2027.8;
+            # older releases do not have the per-config-entry lookup yet.
+            if hasattr(registry, "async_get_device_by_identifier"):
+                device = registry.async_get_device_by_identifier(
+                    identifier, self.config_entry.entry_id
+                )
+            else:
+                device = registry.async_get_device(identifiers={identifier})
             self._ha_device_id = device.id if device else None
         return self._ha_device_id
 
