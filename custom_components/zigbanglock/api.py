@@ -308,8 +308,15 @@ class ZigbangLockClient:
 
     async def async_open(self) -> None:
         """遠端開鎖（門約 9 秒後自動上鎖）。"""
+        await self._async_set_open(True)
+
+    async def async_lock(self) -> None:
+        """Remote lock: the unlock request with open=false (confirmed on SHP-A30)."""
+        await self._async_set_open(False)
+
+    async def _async_set_open(self, open_: bool) -> None:
         body = {
-            "open": True,
+            "open": open_,
             "isSecurityMode": False,
             "createDate": self._now(),
             "securityModeRptEndDt": "",
@@ -321,5 +328,7 @@ class ZigbangLockClient:
         data = await self._request("PUT", PATH_OPEN, json=body)
         if not data.get("result"):
             raise ZigbangApiError(
-                data.get("errorMessage") or data.get("code") or "open failed"
+                data.get("errorMessage")
+                or data.get("code")
+                or ("open failed" if open_ else "lock failed")
             )
